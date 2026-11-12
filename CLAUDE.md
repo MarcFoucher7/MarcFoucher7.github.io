@@ -41,7 +41,7 @@ Ne pas inventer de compétences, chiffres, dates ou projets.
 
 Bugs de l'ancien site corrigés (à ne pas réintroduire) : liens `TON_GITHUB` / `TON_LINKEDIN`, footer « © 2025 », `_config.yml` titré « Octocat's homepage ».
 
-TODO connus : dépôts publics des projets (`repo` dans `src/content/profile.ts`, aucun public pour l'instant), captures pour remplacer les visuels provisoires, dates et entreprise du stage de fin de BUT3.
+TODO connus : dépôts publics des projets (`repo` dans `src/content/profile.ts`, aucun public pour l'instant), captures pour remplacer les visuels provisoires, entreprise du stage de fin de BUT3 (3 mois à partir du 22 mars 2027).
 
 ## Stack
 

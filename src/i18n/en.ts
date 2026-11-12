@@ -5,7 +5,7 @@ export const en: Dictionary = {
   meta: {
     title: 'Marc Foucher, fullstack developer looking for an internship',
     description:
-      'Portfolio of Marc Foucher, Computer Science student at IUT Laval and drummer: a playable 3D drum kit in a studio. Looking for a 3-month final-year internship.',
+      'Portfolio of Marc Foucher, Computer Science student at IUT Laval and drummer: a playable 3D drum kit in a studio. Looking for a 3-month final-year internship starting March 22, 2027.',
   },
   skip: 'Skip to content',
   newTab: '(new tab)',
@@ -16,7 +16,7 @@ export const en: Dictionary = {
   header: {
     home: 'Marc Foucher, back to top',
     place: 'Studio, Laval',
-    available: 'Open to a 3-month internship',
+    available: '3-month internship from March 22, 2027',
     menu: 'Menu',
     close: 'Close',
     sound: 'Sound',
@@ -59,7 +59,7 @@ export const en: Dictionary = {
   hero: {
     kicker: 'Fullstack developer, drummer for 9 years',
     intro:
-      'Third-year Computer Science student at IUT Laval, France, looking for a 3-month final-year internship. Welcome to my studio: everything here can be played.',
+      'Third-year Computer Science student at IUT Laval, France, looking for a 3-month final-year internship starting March 22, 2027. Welcome to my studio: everything here can be played.',
     play: 'Play: click the drum kit or use your keyboard',
     keysLabel: 'Drum pads',
     hint: 'Shift + click the hi-hat to open it',

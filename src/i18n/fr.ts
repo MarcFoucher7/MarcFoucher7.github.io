@@ -3,7 +3,7 @@ export const fr = {
   meta: {
     title: 'Marc Foucher, développeur fullstack, recherche de stage',
     description:
-      "Portfolio de Marc Foucher, étudiant en BUT Informatique à l'IUT de Laval et batteur : une batterie 3D jouable dans un studio. Recherche un stage de fin de BUT3 de 3 mois.",
+      "Portfolio de Marc Foucher, étudiant en BUT Informatique à l'IUT de Laval et batteur : une batterie 3D jouable dans un studio. Recherche un stage de fin de BUT3 de 3 mois à partir du 22 mars 2027.",
   },
   skip: 'Aller au contenu',
   newTab: '(nouvel onglet)',
@@ -14,7 +14,7 @@ export const fr = {
   header: {
     home: 'Marc Foucher, retour en haut',
     place: 'Studio, Laval',
-    available: 'Disponible pour un stage de 3 mois',
+    available: 'Stage de 3 mois dès le 22 mars 2027',
     menu: 'Menu',
     close: 'Fermer',
     sound: 'Son',
@@ -57,7 +57,7 @@ export const fr = {
   hero: {
     kicker: 'Développeur fullstack, batteur depuis 9 ans',
     intro:
-      "Étudiant en 3e année de BUT Informatique à l'IUT de Laval, je cherche un stage de fin d'études de 3 mois. Bienvenue dans mon studio : ici, tout se joue.",
+      "Étudiant en 3e année de BUT Informatique à l'IUT de Laval, je cherche un stage de fin d'études de 3 mois à partir du 22 mars 2027. Bienvenue dans mon studio : ici, tout se joue.",
     play: 'Jouez : cliquez sur la batterie ou utilisez le clavier',
     keysLabel: 'Pads de la batterie',
     hint: 'Maj + clic sur le charleston pour l’ouvrir',
