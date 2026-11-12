@@ -3,7 +3,6 @@ import { hit } from '../../audio/hits';
 import { links } from '../../content/profile';
 import { useClock } from '../../hooks/useClock';
 import { useMagnetic } from '../../hooks/useMagnetic';
-import { useFitText } from '../../hooks/useFitText';
 import { useReveal } from '../../hooks/useReveal';
 import { useT } from '../../i18n';
 
@@ -14,7 +13,6 @@ export function Contact() {
   const circle = useRef<HTMLAnchorElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   useMagnetic(circle, 0.4);
-  useFitText(title);
   useReveal(title);
 
   return (

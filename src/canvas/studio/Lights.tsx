@@ -18,7 +18,7 @@ const LOOK: Record<
     env: number;
   }
 > = {
-  dark: { bg: '#120608', fog: [5.5, 13], ambient: 0.16, hemi: 0.4, key: 55, rim: 16, env: 0.7 },
+  dark: { bg: '#120608', fog: [5.5, 13], ambient: 0.14, hemi: 0.42, key: 60, rim: 16, env: 0.7 },
   light: { bg: '#e8d9c8', fog: [6, 16], ambient: 0.9, hemi: 1.3, key: 40, rim: 10, env: 0.75 },
 };
 
@@ -83,13 +83,15 @@ export function Lights({ shadows }: { shadows: boolean }) {
         ref={key}
         position={KEY_LIGHT.position}
         target={targets.k}
-        angle={0.62}
-        penumbra={0.7}
+        angle={0.7}
+        penumbra={1}
         decay={2}
         distance={12}
-        color="#ffb066"
+        color="#ffd2a4"
         castShadow={shadows}
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[2048, 2048]}
+        shadow-radius={5}
+        shadow-blurSamples={12}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
         shadow-camera-near={0.5}

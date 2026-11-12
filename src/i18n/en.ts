@@ -3,9 +3,9 @@ import type { Dictionary } from './fr';
 /** Interface strings in English. Content lives in src/content. */
 export const en: Dictionary = {
   meta: {
-    title: 'Marc Foucher, fullstack developer looking for a work-study position',
+    title: 'Marc Foucher, fullstack developer looking for an internship',
     description:
-      'Portfolio of Marc Foucher, Computer Science student at IUT Laval and drummer: a playable 3D drum kit in a studio. Looking for a 2026-2027 work-study position.',
+      'Portfolio of Marc Foucher, Computer Science student at IUT Laval and drummer: a playable 3D drum kit in a studio. Looking for a 3-month final-year internship.',
   },
   skip: 'Skip to content',
   newTab: '(new tab)',
@@ -16,7 +16,7 @@ export const en: Dictionary = {
   header: {
     home: 'Marc Foucher, back to top',
     place: 'Studio, Laval',
-    available: 'Open to a 2026-27 work-study',
+    available: 'Open to a 3-month internship',
     menu: 'Menu',
     close: 'Close',
     sound: 'Sound',
@@ -59,12 +59,13 @@ export const en: Dictionary = {
   hero: {
     kicker: 'Fullstack developer, drummer for 9 years',
     intro:
-      'Computer Science student at IUT Laval, France, looking for a work-study position for 2026-2027. Welcome to my studio: everything here can be played.',
+      'Third-year Computer Science student at IUT Laval, France, looking for a 3-month final-year internship. Welcome to my studio: everything here can be played.',
     play: 'Play: click the drum kit or use your keyboard',
     keysLabel: 'Drum pads',
     hint: 'Shift + click the hi-hat to open it',
     scroll: 'Scroll',
-    cv: 'Resume',
+    cv: 'Download my resume',
+    contact: 'Contact me',
   },
   manifesto:
     'Code is like drumming: rhythm, discipline, and things that must stay in sync in real time.',
@@ -107,7 +108,7 @@ export const en: Dictionary = {
     label: 'From the drum throne',
   },
   contact: {
-    kicker: 'A work-study position for 2026-2027?',
+    kicker: 'A final-year internship to fill?',
     title: ["Let's work", 'together'],
     write: 'Write',
     cvFr: 'Resume in French',

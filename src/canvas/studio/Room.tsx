@@ -9,10 +9,12 @@ import {
   InstancedMesh,
   LineCurve3,
   Matrix4,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   PlaneGeometry,
   Quaternion,
   TubeGeometry,
+  Vector2,
   Vector3,
   type BufferGeometry,
   type Mesh,
@@ -20,7 +22,7 @@ import {
 import { useApp } from '../../store/app';
 import { ROOM, ROOM_COLORS } from './lighting';
 import { merge } from '../kit/geometry';
-import { floorTexture, rng, rugTexture } from '../kit/textures';
+import { contactShadowTexture, floorTextures, rng, rugTexture, weaveNormal } from '../kit/textures';
 import { kitState } from '../state';
 
 /** Dalle de mousse acoustique : quatre dièdres (prismes triangulaires). */
@@ -159,6 +161,36 @@ function cableGeometry(): BufferGeometry {
   );
 }
 
+/** Ombres de contact peintes au sol (une seule géométrie) : elles ancrent les objets, même sans ombres portées. */
+function contactGeometry(): BufferGeometry {
+  const spots: [number, number, number, number][] = [
+    // x, z, largeur, profondeur
+    [0, 0.02, 0.95, 1.0],
+    [0.33, -0.33, 0.7, 0.7],
+    [0.68, -0.45, 0.7, 0.7],
+    [-0.6, -0.3, 0.85, 0.85],
+    [0.78, 0.36, 0.7, 0.7],
+    [-1.02, 0.24, 0.7, 0.7],
+    [0, -0.82, 0.8, 0.8],
+    [-1.35, 0.55, 0.75, 0.75],
+  ];
+  return merge(
+    spots.map(([x, z, w, d]) =>
+      new PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(x, 0.019, z),
+    ),
+  );
+}
+
+/** Plinthes au pied des trois murs. */
+function baseboardGeometry(): BufferGeometry {
+  const h = 0.11;
+  return merge([
+    new BoxGeometry(ROOM.side * 2, h, 0.025).translate(0, h / 2, ROOM.back + 0.0125),
+    new BoxGeometry(0.025, h, 8).translate(-ROOM.side + 0.0125, h / 2, 1.2),
+    new BoxGeometry(0.025, h, 8).translate(ROOM.side - 0.0125, h / 2, 1.2),
+  ]);
+}
+
 /** La pièce : sol, tapis, murs, mousse, diffuseur, néon, bandeau LED, câbles. */
 export function Room() {
   const theme = useApp((s) => s.theme);
@@ -167,7 +199,9 @@ export function Room() {
   const geo = useMemo(
     () => ({
       floor: new PlaneGeometry(12, 12).rotateX(-Math.PI / 2),
-      rug: new PlaneGeometry(3.1, 2.48).rotateX(-Math.PI / 2),
+      rug: new BoxGeometry(3.1, 0.014, 2.48),
+      contact: contactGeometry(),
+      baseboard: baseboardGeometry(),
       back: new PlaneGeometry(ROOM.side * 2, ROOM.ceiling),
       side: new PlaneGeometry(8, ROOM.ceiling),
       ceiling: new PlaneGeometry(ROOM.side * 2, 8).rotateX(Math.PI / 2),
@@ -180,17 +214,42 @@ export function Room() {
     [],
   );
 
-  const tex = useMemo(() => ({ floor: floorTexture(), rug: rugTexture() }), []);
+  const tex = useMemo(() => {
+    const floor = floorTextures();
+    return {
+      floor: floor.map,
+      floorNormal: floor.normalMap,
+      rug: rugTexture(),
+      weave: weaveNormal(),
+      contact: contactShadowTexture(),
+    };
+  }, []);
 
   const mat = useMemo(
     () => ({
       floor: new MeshStandardMaterial({
         map: tex.floor,
-        roughness: 0.5,
-        metalness: 0.05,
-        envMapIntensity: 0.35,
+        normalMap: tex.floorNormal,
+        normalScale: new Vector2(0.4, 0.4),
+        roughness: 0.38,
+        metalness: 0,
+        envMapIntensity: 0.5,
       }),
-      rug: new MeshStandardMaterial({ map: tex.rug, roughness: 0.95 }),
+      rug: new MeshStandardMaterial({
+        map: tex.rug,
+        normalMap: tex.weave,
+        normalScale: new Vector2(0.8, 0.8),
+        roughness: 1,
+        envMapIntensity: 0.2,
+      }),
+      contact: new MeshBasicMaterial({
+        map: tex.contact,
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.45,
+        toneMapped: false,
+      }),
+      baseboard: new MeshStandardMaterial({ color: '#1a0d0c', roughness: 0.5 }),
       wall: new MeshStandardMaterial({ roughness: 0.95 }),
       foam: new MeshStandardMaterial({ roughness: 1, flatShading: true }),
       ceiling: new MeshStandardMaterial({ roughness: 1 }),
@@ -262,7 +321,9 @@ export function Room() {
   return (
     <group>
       <mesh geometry={geo.floor} material={mat.floor} receiveShadow />
-      <mesh geometry={geo.rug} material={mat.rug} position={[0, 0.003, -0.18]} receiveShadow />
+      <mesh geometry={geo.rug} material={mat.rug} position={[0, 0.007, -0.18]} receiveShadow />
+      <mesh geometry={geo.contact} material={mat.contact} renderOrder={1} />
+      <mesh geometry={geo.baseboard} material={mat.baseboard} />
       <mesh geometry={geo.back} material={mat.wall} position={[0, ROOM.ceiling / 2, ROOM.back]} />
       <mesh
         geometry={geo.side}

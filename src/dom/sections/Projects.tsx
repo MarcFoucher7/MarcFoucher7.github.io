@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { kitState } from '../../canvas/state';
 import { projects } from '../../content/profile';
-import { useFitText } from '../../hooks/useFitText';
 import { useReveal } from '../../hooks/useReveal';
 import { useL, useT } from '../../i18n';
 
@@ -29,7 +28,6 @@ export function Projects() {
   const l = useL();
   const root = useRef<HTMLElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  useFitText(title, { reserve: 90, max: 230 });
   useReveal(title);
 
   useGSAP(

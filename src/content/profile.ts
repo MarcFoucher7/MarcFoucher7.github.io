@@ -251,10 +251,10 @@ export const timeline: TimelineEntry[] = [
       en: 'Application design, development and validation track. Projects in DevOps, testing and quality, XR and AI.',
     },
   },
-  // TODO(Marc) : confirmer « toujours en recherche », ou indiquer l'entreprise et le poste.
+  // TODO(Marc) : préciser les dates du stage, puis l'entreprise une fois trouvée.
   {
-    when: { fr: '2026-2027', en: '2026-2027' },
-    title: { fr: 'Alternance en 3e année de BUT', en: 'Work-study, third year of BUT' },
+    when: { fr: '2027', en: '2027' },
+    title: { fr: 'Stage de fin de BUT3, 3 mois', en: 'Final-year internship, 3 months' },
     detail: {
       fr: 'Je cherche l’entreprise qui m’accueillera.',
       en: "I'm looking for the company that will host me.",

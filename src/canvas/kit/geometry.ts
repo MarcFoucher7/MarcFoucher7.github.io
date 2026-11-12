@@ -44,20 +44,88 @@ export function merge(parts: BufferGeometry[]): BufferGeometry {
   return merged;
 }
 
-/** Cercle de fût métallique (triple flange simplifié) ou en bois. */
+/**
+ * Cercle de fût. Métal : profil « triple flange » tourné (rebord haut roulé, collerette
+ * basse où passent les tiges). Bois (grosse caisse) : bandeau à chants arrondis.
+ * Le plan de la peau est en y = 0, le cercle monte vers +Y.
+ */
 export function hoopGeometry(radius: number, wood: boolean): BufferGeometry {
-  if (wood) {
-    const band = new CylinderGeometry(radius + 0.012, radius + 0.012, 0.045, 72, 1, true);
-    const lip = new TorusGeometry(radius + 0.006, 0.008, 8, 72);
-    lip.rotateX(Math.PI / 2);
-    lip.translate(0, 0.022, 0);
-    return merge([band, lip]);
+  const r = radius;
+  const pts = wood
+    ? [
+        [r + 0.004, -0.03],
+        [r + 0.017, -0.03],
+        [r + 0.02, -0.026],
+        [r + 0.02, 0.012],
+        [r + 0.017, 0.016],
+        [r + 0.006, 0.016],
+        [r + 0.003, 0.012],
+        [r + 0.004, -0.03],
+      ]
+    : [
+        [r + 0.0135, -0.0135],
+        [r + 0.0135, -0.0115],
+        [r + 0.0045, -0.0105],
+        [r + 0.0045, 0.0075],
+        [r + 0.0025, 0.0105],
+        [r - 0.0005, 0.0105],
+        [r - 0.001, 0.0085],
+        [r + 0.002, 0.007],
+        [r + 0.002, -0.0125],
+        [r + 0.0135, -0.0135],
+      ];
+  const g = new LatheGeometry(
+    pts.map(([x, y]) => new Vector2(x, y)),
+    wood ? 72 : 80,
+  );
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * Peau avec sa collerette : surface plane, puis le film redescend sous le cercle.
+ * UV planaires (texture ronde centrée), normale vers +Y.
+ */
+export function headGeometry(radius: number): BufferGeometry {
+  const r = radius;
+  const pts = [
+    [r + 0.001, -0.016],
+    [r + 0.001, -0.007],
+    [r * 0.992, -0.002],
+    [r * 0.972, 0],
+    [r * 0.5, 0],
+    [0.0004, 0],
+  ];
+  const g = new LatheGeometry(
+    pts.map(([x, y]) => new Vector2(x, y)),
+    72,
+  );
+  const pos = g.getAttribute('position');
+  const uv = g.getAttribute('uv');
+  for (let i = 0; i < pos.count; i++) {
+    uv.setXY(i, pos.getX(i) / (2 * r) + 0.5, -pos.getZ(i) / (2 * r) + 0.5);
   }
-  const torus = new TorusGeometry(radius + 0.004, 0.0065, 10, 80);
-  torus.rotateX(Math.PI / 2);
-  torus.translate(0, 0.008, 0);
-  const flange = new CylinderGeometry(radius + 0.009, radius + 0.009, 0.02, 80, 1, true);
-  return merge([torus, flange]);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Baguette : manche, épaule effilée, olive. Axe Y, longueur 41 cm. */
+export function stickGeometry(): BufferGeometry {
+  const pts = [
+    [0.0004, 0],
+    [0.0062, 0.002],
+    [0.0072, 0.02],
+    [0.0072, 0.3],
+    [0.0036, 0.385],
+    [0.0034, 0.392],
+    [0.0052, 0.4],
+    [0.0048, 0.408],
+    [0.0004, 0.412],
+  ];
+  return new LatheGeometry(
+    pts.map(([x, y]) => new Vector2(x, y)),
+    10,
+  );
 }
 
 /** Coquille de cymbale : profil cloche + bombé + bord, tourné autour de Y. */
@@ -82,36 +150,62 @@ export function cymbalGeometry(radius: number, bell: number, bow: number): Lathe
   return new LatheGeometry(pts, 96);
 }
 
-/** Pied trépied chromé : trois jambes, tube central, colliers. */
+/**
+ * Pied trépied : jambes à double entretoise, tube bas large et tube haut plus fin
+ * (télescopique), colliers de serrage à vis papillon.
+ */
 export function tripodGeometry(height: number, spread: number, collar = 0.32): BufferGeometry {
   const parts: BufferGeometry[] = [];
   const hub = new Vector3(0, collar, 0);
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2 + Math.PI / 6;
-    const foot = new Vector3(Math.cos(a) * spread, 0.012, Math.sin(a) * spread);
-    parts.push(rod(hub, foot, 0.009));
-    // Entretoise.
+    const foot = new Vector3(Math.cos(a) * spread, 0.02, Math.sin(a) * spread);
+    parts.push(rod(hub, foot, 0.0075, 8));
+    // Entretoise vers le collier bas.
     parts.push(
       rod(
-        new Vector3(0, collar * 0.45, 0),
+        new Vector3(0, collar * 0.42, 0),
         foot
           .clone()
-          .multiplyScalar(0.55)
-          .setY(collar * 0.12),
-        0.005,
+          .multiplyScalar(0.58)
+          .setY(collar * 0.44),
+        0.0045,
+        6,
       ),
     );
-    const tip = new SphereGeometry(0.014, 8, 6);
-    tip.translate(foot.x, 0.012, foot.z);
-    parts.push(tip);
   }
-  parts.push(rod(new Vector3(0, 0.05, 0), new Vector3(0, height, 0), 0.011));
-  const c1 = new CylinderGeometry(0.018, 0.018, 0.035, 14);
-  c1.translate(0, collar, 0);
-  parts.push(c1);
-  const c2 = new CylinderGeometry(0.016, 0.016, 0.03, 14);
-  c2.translate(0, height * 0.62, 0);
-  parts.push(c2);
+  const split = Math.max(collar + 0.08, height * 0.58);
+  parts.push(rod(new Vector3(0, collar * 0.3, 0), new Vector3(0, split, 0), 0.0125, 12));
+  parts.push(rod(new Vector3(0, split - 0.04, 0), new Vector3(0, height, 0), 0.0095, 12));
+  for (const [y, rad] of [
+    [collar, 0.019],
+    [collar * 0.42, 0.016],
+    [split, 0.017],
+  ] as const) {
+    const c = new CylinderGeometry(rad, rad, 0.034, 14);
+    c.translate(0, y, 0);
+    parts.push(c);
+    // Vis papillon.
+    const screw = new CylinderGeometry(0.004, 0.004, 0.03, 6);
+    screw.rotateZ(Math.PI / 2);
+    screw.translate(rad + 0.012, y, 0);
+    parts.push(screw);
+    const wing = new BoxGeometry(0.006, 0.026, 0.012);
+    wing.translate(rad + 0.03, y, 0);
+    parts.push(wing);
+  }
+  return merge(parts);
+}
+
+/** Patins en caoutchouc d'un trépied (matériau noir, fusionnés à part). */
+export function tripodFeetGeometry(spread: number): BufferGeometry {
+  const parts: BufferGeometry[] = [];
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + Math.PI / 6;
+    const foot = new CylinderGeometry(0.013, 0.017, 0.034, 10);
+    foot.translate(Math.cos(a) * spread, 0.017, Math.sin(a) * spread);
+    parts.push(foot);
+  }
   return merge(parts);
 }
 
@@ -170,11 +264,40 @@ export function beaterGeometry(): BufferGeometry {
   return merge([shaft, head]);
 }
 
-/** Boîtier de tirant (capsule verticale) et tige de tension. */
+/** Coquille de tirant : corps bombé plaqué contre le fût (axe Y, face avant en +X). */
 export function lugGeometry(length: number): BufferGeometry {
-  return new CapsuleGeometry(0.0065, length * 0.8, 4, 10);
+  const body = new CapsuleGeometry(0.0062, Math.max(0.004, length - 0.0124), 4, 10);
+  body.scale(0.85, 1, 1.15);
+  return body;
 }
 
-export function tensionRodGeometry(length: number): BufferGeometry {
-  return new CylinderGeometry(0.0028, 0.0028, length, 6);
+/**
+ * Tige de tension : le haut de la géométrie (y = 0) est la tête, la tige descend vers -Y.
+ * Avec `claw`, une griffe coiffe le cercle en bois (grosse caisse) et la tête devient une clé en T.
+ */
+export function tensionRodGeometry(length: number, claw = false): BufferGeometry {
+  const parts: BufferGeometry[] = [];
+  const shaft = new CylinderGeometry(0.0024, 0.0024, length, 6);
+  shaft.translate(0, -length / 2, 0);
+  parts.push(shaft);
+  if (claw) {
+    const hook = new BoxGeometry(0.03, 0.01, 0.016);
+    hook.translate(-0.008, 0.004, 0);
+    const lip = new BoxGeometry(0.006, 0.02, 0.016);
+    lip.translate(-0.021, -0.004, 0);
+    const back = new BoxGeometry(0.008, 0.05, 0.014);
+    back.translate(0.004, -0.02, 0);
+    const tee = new CylinderGeometry(0.003, 0.003, 0.034, 6);
+    tee.rotateX(Math.PI / 2);
+    tee.translate(0, 0.016, 0);
+    const stem = new CylinderGeometry(0.0035, 0.0035, 0.014, 6);
+    stem.translate(0, 0.01, 0);
+    parts.push(hook, lip, back, tee, stem);
+  } else {
+    const head = new BoxGeometry(0.0062, 0.007, 0.0062);
+    head.translate(0, 0.0035, 0);
+    const washer = new CylinderGeometry(0.0052, 0.0052, 0.0016, 10);
+    parts.push(head, washer);
+  }
+  return merge(parts);
 }

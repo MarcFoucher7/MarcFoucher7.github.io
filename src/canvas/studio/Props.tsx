@@ -15,7 +15,7 @@ import {
 } from 'three';
 import { isGrooving } from '../../audio/groove';
 import { useApp } from '../../store/app';
-import { boomGeometry, merge, rod, tripodGeometry } from '../kit/geometry';
+import { boomGeometry, merge, rod, tripodFeetGeometry, tripodGeometry } from '../kit/geometry';
 import { recTexture } from '../kit/textures';
 import { kitState } from '../state';
 import { KEY_LIGHT, ROOM } from './lighting';
@@ -45,6 +45,15 @@ function propsChrome(): BufferGeometry {
   parts.push(rod(new Vector3(-1.35, 0.02, 0.55), new Vector3(-1.35, 0.6, 0.55), 0.016));
   parts.push(new CylinderGeometry(0.16, 0.18, 0.02, 32).translate(-1.35, 0.01, 0.55));
   return merge(parts);
+}
+
+/** Patins en caoutchouc des pieds d'enceinte et de micro. */
+function propsRubber(): BufferGeometry {
+  return merge([
+    tripodFeetGeometry(0.28).translate(-1.95, 0, -2.2),
+    tripodFeetGeometry(0.28).translate(1.95, 0, -2.2),
+    tripodFeetGeometry(0.32).translate(-1.2, 0, -1.25),
+  ]);
 }
 
 /** Faisceau lumineux visible sous le projecteur principal (cône additif dégradé). */
@@ -87,6 +96,7 @@ export function Props() {
     const sp = speakerGeometry();
     return {
       chrome: propsChrome(),
+      rubber: propsRubber(),
       speaker: sp.box,
       cones: sp.cones,
       mic: new CylinderGeometry(0.022, 0.018, 0.17, 20),
@@ -146,6 +156,7 @@ export function Props() {
   return (
     <group>
       <mesh geometry={geo.chrome} material={mat.chrome} castShadow />
+      <mesh geometry={geo.rubber} material={mat.speaker} />
       {[-1.95, 1.95].map((x) => (
         <group key={x} position={[x, 1.2, -2.2]} rotation-y={x < 0 ? 0.35 : -0.35}>
           <mesh geometry={geo.speaker} material={mat.speaker} castShadow />

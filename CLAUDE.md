@@ -1,7 +1,7 @@
 # CLAUDE.md — Portfolio 3D de Marc Foucher
 
 Refonte complète de `MarcFoucher7.github.io` : un studio de musique en 3D, avec une vraie batterie jouable au centre, qui porte tout le portfolio.
-**Objectif business : décrocher une alternance BUT3 (2026-2027) en développement fullstack.** Le site doit prouver la maîtrise technique en 3 secondes et donner accès au CV en 1 clic.
+**Objectif business : décrocher un stage de fin de BUT3 (3 mois) en développement fullstack.** Le site doit prouver la maîtrise technique en 3 secondes et donner accès au CV en 1 clic.
 
 Priorités, dans l'ordre : **contenu lisible & accès CV > performance (60 fps, mobile) > direction artistique > storytelling au scroll > finitions**.
 
@@ -23,25 +23,25 @@ Un studio d'enregistrement de nuit, filmé comme un clip. Marc est batteur depui
 - **Plans de caméra par section** : hero (batterie entière), manifeste (gros plan sur la peau de grosse caisse au logo MF), vue éclatée (orbite), étude de cas (le D20 sur le guéridon, qui roule à chaque étape), projets (l'écran du studio affiche le projet survolé), parcours (vue de dessus, en setlist), à côté du code (vue du tabouret), contact (plan large).
 - **Décor** : murs lie-de-vin, mousse acoustique, diffuseur en bois, tapis à motifs, néon « MF », bandeaux LED ambrés, enceintes, micro overhead, guéridon et D20, écran mural avec voyant REC.
 - **Palette** : nuit `#150A0D` (fond), crème `#F6EAD9` (texte), ambre tungstène `#FF9A2E` (accent), sarcelle `#5FD8C9` (repères techniques, vue éclatée), rouge REC `#FF3D4A`, laque émeraude pailletée `#0D5B52` pour les fûts. Jour : papier chaud `#F1E5D5` et encre lie-de-vin `#26090E`.
-- **Typo** : Big Shoulders Display (titres, affiche de concert, ajustés à la largeur par `useFitText`), Schibsted Grotesk (texte), JetBrains Mono (étiquettes `.label`, touches `kbd`).
-- **Codes Awwwards utilisés** : preloader « Soundcheck » avec compteur réel, nom pleine largeur, en-tête avec horloge du studio et groove, menu plein écran, curseur personnalisé qui nomme la pièce survolée, boutons magnétiques, manifeste révélé mot à mot, sections épinglées, grain, voile de lisibilité dosé par section.
+- **Typo** : Big Shoulders Display (titres ; tailles bornées par `clamp()` dans `tokens.css`, jamais en pleine largeur : le texte ne doit pas masquer la scène ni faire « affiche »), Schibsted Grotesk (texte), JetBrains Mono (étiquettes `.label`, touches `kbd`).
+- **Codes Awwwards utilisés** : preloader « Soundcheck » avec compteur réel, en-tête avec horloge du studio et groove, menu plein écran, curseur personnalisé qui nomme la pièce survolée, boutons magnétiques, manifeste révélé mot à mot, sections épinglées, grain, voile de lisibilité dosé par section.
 - **Garde-fous** : tout le contenu reste dans le DOM et accessible ; aucun son sans geste de l'utilisateur (clic, touche), bouton « Son » pour tout couper (préférence persistée) ; mouvement réduit = pas de preloader, pas de smooth scroll, pas de curseur, caméra sans transition.
 
 ## Contenu source (à préserver, réorganiser, jamais inventer)
 
 Ne pas inventer de compétences, chiffres, dates ou projets.
 
-- **Hero** : Marc Foucher, étudiant BUT Informatique (IUT Laval), recherche d'alternance 2026-2027. CTA : CV, lettre de recommandation, contact, GitHub, LinkedIn.
+- **Hero** : Marc Foucher, étudiant BUT Informatique (IUT Laval), recherche d'un stage de fin de BUT3 de 3 mois. CTA dès le premier écran : CV et contact ; puis lettre de recommandation, contact, GitHub, LinkedIn.
 - **Compétences** (groupes dans `skills`, une pièce de la batterie par groupe dans `src/content/kit.ts`, 7 groupes au maximum) : grosse caisse = langages (Java POO/MVC/JavaFX, design patterns, Python/FastAPI, Kotlin, C#, Swift) · caisse claire = web fullstack (TypeScript, React, Node.js, PHP/Symfony, HTML/CSS, Figma) · toms = 3D, XR et temps réel (R3F, Three.js, Blender, Unity, XR Interaction Toolkit, Colyseus) · tom basse = données (MySQL, SQL Server, SQLite, Redis, Elasticsearch/Kibana, MCD/MLD) · charleston = tests, qualité et méthode (pytest, Robot Framework, ESLint/Prettier, hooks Git, Conventional Commits, Lighthouse CI, Scrum) · crash = DevOps (Git, GitLab CI/CD, Docker Compose, Docker-in-Docker, Linux, Tailscale) · ride = langues, certifications et savoir-être.
 - **Stage ALL4TEC (avril-juillet 2026)** — projet phare : adaptation en ligne du serious game EBIOS RM. React, TypeScript, Colyseus (WebSockets), R3F, Blender, GitLab, Tuleap. Points clés : synchro temps réel, reconnexion après F5, interfaces `IState` partagées, dés 3D D4/D20 animés par quaternions (slerp), 330+ alertes ESLint corrigées, MVP validé. Démo : https://ebios-lejeu.all4tec.net/
 - **Projets** (`featured` = grande ligne, les autres en liste compacte) : TrachVR (SAÉ BUT3, Unity/XR, Meta Quest), AI Coding Assistant (R5.05, Python/FastAPI/pytest), Plateforme DevOps auto-hébergée (R5.09, GitLab CE, Docker-in-Docker, Tailscale), Automatisation RPA du recrutement (R5.07, Robot Framework) ; puis Aviatech (perso, Processing + Arduino), MyDressing (perso, Swift/SwiftUI), Perudo (BUT2, Kotlin), Timeline Game (Java, JavaFX, Maven). Visuels 16:10 en WebP dans `public/images/` (aussi affichés sur l'écran du studio) ; les visuels provisoires sont des illustrations marquées `TODO(Marc)`.
-- **Parcours** : Bac général mention Bien (maths-physique), stage ALL4TEC (avril-juillet 2026), BUT3 Informatique à l'IUT de Laval en 2026-2027 (parcours « Réalisation d'applications : conception, développement, validation »), alternance 2026-2027 recherchée. Certifications : TOEIC Listening B2, Projet Voltaire niveau Affaires, MOOC EBIOS RM (Club EBIOS).
+- **Parcours** : Bac général mention Bien (maths-physique), stage ALL4TEC (avril-juillet 2026), BUT3 Informatique à l'IUT de Laval en 2026-2027 (parcours « Réalisation d'applications : conception, développement, validation »), stage de fin de BUT3 (3 mois) recherché. Certifications : TOEIC Listening B2, Projet Voltaire niveau Affaires, MOOC EBIOS RM (Club EBIOS).
 - **Autres** : 5 ans de vente sur les marchés (relation client, autonomie), batterie (9 ans), handball.
 - **Contact** : foucher.marc7@gmail.com · github.com/MarcFoucher7 · linkedin.com/in/marc-foucher-64397a38a/
 
 Bugs de l'ancien site corrigés (à ne pas réintroduire) : liens `TON_GITHUB` / `TON_LINKEDIN`, footer « © 2025 », `_config.yml` titré « Octocat's homepage ».
 
-TODO connus : dépôts publics des projets (`repo` dans `src/content/profile.ts`, aucun public pour l'instant), captures pour remplacer les visuels provisoires, statut de l'alternance.
+TODO connus : dépôts publics des projets (`repo` dans `src/content/profile.ts`, aucun public pour l'instant), captures pour remplacer les visuels provisoires, dates et entreprise du stage de fin de BUT3.
 
 ## Stack
 
@@ -85,7 +85,7 @@ src/
   dom/
     sections/          # Hero, Manifesto, KitSection, CaseStudy, Projects, Background, Beyond, Contact, Footer
     ui/                # Preloader, Header, Menu, Cursor, KeyPad, GrooveButton, VuMeter, Toggles
-  hooks/               # useFitText, useReveal, useMagnetic, useSectionTracking, useClock, useDrumKeys, useAudioSync
+  hooks/               # useReveal, useMagnetic, useSectionTracking, useClock, useDrumKeys, useAudioSync
   animation/lenis.ts   # Lenis piloté par le ticker GSAP, verrouillage du scroll
   store/               # app.ts (zustand), scroll.ts (valeurs mutables 60 fps), storage.ts
   styles/              # tokens.css, base.css (partagé), home.css
@@ -106,6 +106,7 @@ public/
 - **Jamais** de `setState` dans `useFrame` : muter les refs ou `kitState`.
 - **Jamais** d'allocation (`new Vector3`, géométrie, matériau) dans `useFrame` : `useMemo` ou constante module.
 - Animations basées sur `delta` (borné à 0,1 s) ; amortissement exponentiel ou `MathUtils.damp`.
+- Réalisme sans fichier : le relief vient de cartes de normales calculées depuis des cartes de hauteur canvas (`normalFromHeight`, filtre de Sobel, dans `kit/textures.ts`) : veinage du parquet, trame du tapis, paillettes de la laque, grain des peaux, stries des cymbales. Les profils (cercles, peaux, fûts) sont des `LatheGeometry`. Les ombres de contact au sol sont peintes (`contactGeometry` dans `Room.tsx`) pour ancrer les objets même en qualité basse.
 - Objets répétés en `InstancedMesh` (tirants, mousse, diffuseur) ; pièces fixes fusionnées (`mergeGeometries`) pour limiter les draw calls.
 - Rotations : quaternions + `slerp` (le D20, savoir-faire du stage).
 - `outputColorSpace = SRGBColorSpace`, tone mapping ACES Filmic.
@@ -117,7 +118,7 @@ public/
 - Lenis pilote le scroll : `lenis.on('scroll', ScrollTrigger.update)` + `gsap.ticker`.
 - Sections épinglées (vue éclatée, étude de cas) en `gsap.matchMedia()` : épinglées au-dessus de 900 px, en cartes empilées en dessous.
 - Dans `onUpdate`, ignorer l'appel si `!self.isActive` : il passe après `onToggle`, et un saut au-delà de la section (lien du menu) laisserait sinon l'état « éclaté ». La batterie se remonte aussi d'office hors de la section `kit`.
-- `prefers-reduced-motion` : pas de smooth scroll, caméra sans transition, transitions CSS à **0 s** (pas 0,01 ms : une durée non nulle fait lire d'anciennes valeurs à ScrollTrigger et à `useFitText`).
+- `prefers-reduced-motion` : pas de smooth scroll, caméra sans transition, transitions CSS à **0 s** (pas 0,01 ms : une durée non nulle fait lire d'anciennes valeurs à ScrollTrigger).
 - Titres révélés par ligne (SplitText `mask: 'lines'`) : le masque `.split-mask-line-mask` a un padding haut pour ne pas couper les accents des capitales.
 
 ## Budgets de performance
@@ -127,7 +128,7 @@ public/
 - LCP **< 2,5 s**, CLS **< 0,1** ; Lighthouse ≥ 90 en Accessibilité, Bonnes pratiques, SEO.
 - Garde-fou : sous 40 fps, DPR à 1, puis qualité basse (sans ombres ni post-traitement). Mobile : qualité basse d'office.
 - Sans WebGL : pas de scène, mais le site reste complet (le preloader se termine sans elle).
-- Mesures actuelles (build de prod) : JS initial 118 ko gzip ; chunk 3D 252 ko gzip ; ≈ 70 draw calls et ≈ 85k triangles en vue éclatée (passe principale). Aucun asset 3D ni audio téléchargé.
+- Mesures actuelles (build de prod) : JS initial 120 ko gzip ; chunk 3D 254 ko gzip ; ≈ 86 draw calls et ≈ 100k triangles en vue éclatée (passe principale). Aucun asset 3D ni audio téléchargé.
 
 ```bash
 npx @gltf-transform/cli optimize in.glb public/models/out.glb --compress meshopt --texture-compress ktx2

@@ -7,12 +7,12 @@ export function Effects() {
     <EffectComposer multisampling={4}>
       <Bloom
         mipmapBlur
-        luminanceThreshold={0.85}
+        luminanceThreshold={1}
         luminanceSmoothing={0.2}
-        intensity={0.75}
+        intensity={0.45}
         radius={0.7}
       />
-      <Vignette offset={0.28} darkness={0.72} />
+      <Vignette offset={0.28} darkness={0.62} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
   );

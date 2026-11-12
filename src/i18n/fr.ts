@@ -1,9 +1,9 @@
 /** Chaînes d'interface en français. Le contenu (projets, stage…) vit dans src/content. */
 export const fr = {
   meta: {
-    title: 'Marc Foucher, développeur fullstack en alternance',
+    title: 'Marc Foucher, développeur fullstack, recherche de stage',
     description:
-      "Portfolio de Marc Foucher, étudiant en BUT Informatique à l'IUT de Laval et batteur : une batterie 3D jouable dans un studio. Recherche d'alternance 2026-2027.",
+      "Portfolio de Marc Foucher, étudiant en BUT Informatique à l'IUT de Laval et batteur : une batterie 3D jouable dans un studio. Recherche un stage de fin de BUT3 de 3 mois.",
   },
   skip: 'Aller au contenu',
   newTab: '(nouvel onglet)',
@@ -14,7 +14,7 @@ export const fr = {
   header: {
     home: 'Marc Foucher, retour en haut',
     place: 'Studio, Laval',
-    available: 'Ouvert à une alternance 2026-27',
+    available: 'Disponible pour un stage de 3 mois',
     menu: 'Menu',
     close: 'Fermer',
     sound: 'Son',
@@ -57,12 +57,13 @@ export const fr = {
   hero: {
     kicker: 'Développeur fullstack, batteur depuis 9 ans',
     intro:
-      "Étudiant en BUT Informatique à l'IUT de Laval, je cherche une alternance pour 2026-2027. Bienvenue dans mon studio : ici, tout se joue.",
+      "Étudiant en 3e année de BUT Informatique à l'IUT de Laval, je cherche un stage de fin d'études de 3 mois. Bienvenue dans mon studio : ici, tout se joue.",
     play: 'Jouez : cliquez sur la batterie ou utilisez le clavier',
     keysLabel: 'Pads de la batterie',
     hint: 'Maj + clic sur le charleston pour l’ouvrir',
     scroll: 'Défiler',
-    cv: 'CV',
+    cv: 'Télécharger mon CV',
+    contact: 'Me contacter',
   },
   manifesto:
     'Le code, c’est comme la batterie : du rythme, de la rigueur, et des choses qui doivent rester synchronisées en temps réel.',
@@ -105,7 +106,7 @@ export const fr = {
     label: 'Vu du tabouret',
   },
   contact: {
-    kicker: 'Une alternance pour 2026-2027 ?',
+    kicker: 'Un stage de fin de BUT3 à pourvoir ?',
     title: ['Travaillons', 'ensemble'],
     write: 'Écrire',
     cvFr: 'CV en français',

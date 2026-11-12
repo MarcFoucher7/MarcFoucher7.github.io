@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { timeline } from '../../content/profile';
-import { useFitText } from '../../hooks/useFitText';
 import { useReveal } from '../../hooks/useReveal';
 import { useL, useT } from '../../i18n';
 
@@ -9,7 +8,6 @@ export function Background() {
   const t = useT();
   const l = useL();
   const title = useRef<HTMLHeadingElement>(null);
-  useFitText(title, { max: 190 });
   useReveal(title);
 
   return (
