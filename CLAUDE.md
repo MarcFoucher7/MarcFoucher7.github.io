@@ -13,6 +13,7 @@ Priorités, dans l'ordre : **contenu lisible & accès CV > performance (60 fps, 
 - **PDF servis depuis `public/docs/`** : `cv-marc-foucher-fr.pdf`, `cv-marc-foucher-en.pdf`, `lettre-recommandation-all4tec.pdf`, `rapport-stage-ebios-rm.pdf`. Le bouton CV sert le PDF de la langue active.
 - **Page Dossier S3** (`dossier/index.html`) : route `/dossier/`, sobre, même design system, sans 3D.
 - Tout le contenu (texte, liens, PDF) reste accessible **sans WebGL**, sans son et au clavier.
+- **Page /veillard/** (lien envoyé à l'équipe pédagogique, non indexée) : le même site plus la rubrique « Mes compétences BUT » (compétences et AC S3/S4, mortier 3D sur le guéridon). Elle n'existe pas comme fichier : le plugin `schoolPage` de `vite.config.ts` la génère depuis `index.html` (attribut `data-variant="school"`, lu par `src/variant.ts`). Les données viennent de la page Dossier (`src/content/but.ts`, à tenir synchronisées). La page `/` des recruteurs ne change pas.
 
 ## Direction artistique : « Studio MF »
 
@@ -66,7 +67,8 @@ dossier/index.html     # page Dossier S3, HTML statique (spans .lang-fr / .lang-
 src/
   main.tsx, App.tsx
   i18n/                # fr.ts, en.ts, useT() pour l'interface, useL() pour le contenu bilingue
-  content/             # données typées : internship.ts, profile.ts, kit.ts (compétences par pièce)
+  content/             # données typées : internship.ts, profile.ts, kit.ts (compétences par pièce), but.ts (AC, /veillard/)
+  variant.ts           # SCHOOL : vrai sur /veillard/
   kit/ids.ts           # identifiants des pièces, raccourcis clavier
   audio/
     engine.ts          # contexte WebAudio paresseux, compresseur, réverb, analyseur (VU-mètre)
@@ -81,7 +83,7 @@ src/
     state.ts           # kitState : éclatement, focus, survol, énergies, étiquettes projetées
     kit/               # la batterie : Kit, Piece (interaction), Drum, Cymbal/HiHat, Stands,
                        # layout (implantation + éclatement), geometry, materials, textures
-    studio/            # le décor : Room, Props, Monitor, D20, Lights, lighting, environment
+    studio/            # le décor : Room, Props, Monitor, D20, Mortarboard (/veillard/), table, Lights, lighting, environment
   dom/
     sections/          # Hero, Manifesto, KitSection, CaseStudy, Projects, Background, Beyond, Contact, Footer
     ui/                # Preloader, Header, Menu, Cursor, KeyPad, GrooveButton, VuMeter, Toggles

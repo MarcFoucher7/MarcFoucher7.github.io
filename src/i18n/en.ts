@@ -29,6 +29,7 @@ export const en: Dictionary = {
     label: 'Main navigation',
     links: {
       kit: 'Exploded view',
+      but: 'BUT skills',
       stage: 'Case study',
       projects: 'Projects',
       background: 'Background',
@@ -98,6 +99,19 @@ export const en: Dictionary = {
     lead: 'Hover a project: it shows up on the studio screen.',
     repoTodo: 'Source code coming soon',
     more: 'More projects',
+  },
+  but: {
+    metaTitle: 'Marc Foucher, portfolio and BUT Computer Science skills',
+    label: 'BUT Computer Science framework',
+    title: 'My BUT skills',
+    lead: 'The six skills of the framework and their critical learnings (AC): my level and the proof behind it, in semester 3 then semester 4.',
+    hint: 'The mortarboard turns from one skill to the next: click it to move on.',
+    tabs: 'Framework skills',
+    ac: 'Critical learning',
+    semester: (n: number) => `Semester ${n}`,
+    summary: (n: number, done: number, total: number) => `S${n}: ${done} of ${total} ACs acquired`,
+    levels: { NA: 'Not acquired', EC: 'In progress', A: 'Acquired' },
+    dossier: 'Full file: reflective analysis and goals',
   },
   background: {
     title: 'Background',

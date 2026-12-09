@@ -6,6 +6,8 @@ import { CameraRig } from './CameraRig';
 import { Effects } from './Effects';
 import { Kit } from './kit/Kit';
 import { D20 } from './studio/D20';
+import { Mortarboard } from './studio/Mortarboard';
+import { SCHOOL } from '../variant';
 import { Atmosphere, Lights } from './studio/Lights';
 import { Monitor } from './studio/Monitor';
 import { Props } from './studio/Props';
@@ -126,6 +128,7 @@ export default function Experience() {
         <Props />
         <Kit />
         <D20 />
+        {SCHOOL ? <Mortarboard /> : null}
         <Monitor />
         {high ? <Effects /> : null}
         <FirstFrame />

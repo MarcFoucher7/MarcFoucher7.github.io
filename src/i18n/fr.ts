@@ -27,6 +27,7 @@ export const fr = {
     label: 'Navigation principale',
     links: {
       kit: 'Vue éclatée',
+      but: 'Compétences BUT',
       stage: 'Étude de cas',
       projects: 'Projets',
       background: 'Parcours',
@@ -96,6 +97,19 @@ export const fr = {
     lead: 'Survolez un projet : il passe sur l’écran du studio.',
     repoTodo: 'Code source bientôt en ligne',
     more: 'Autres projets',
+  },
+  but: {
+    metaTitle: 'Marc Foucher, portfolio et compétences BUT Informatique',
+    label: 'Référentiel BUT Informatique',
+    title: 'Mes compétences BUT',
+    lead: 'Les six compétences du référentiel et leurs apprentissages critiques (AC) : mon niveau et la preuve qui le justifie, au semestre 3 puis au semestre 4.',
+    hint: 'Le mortier tourne d’une compétence à l’autre : cliquez dessus pour avancer.',
+    tabs: 'Compétences du référentiel',
+    ac: 'Apprentissage critique',
+    semester: (n: number) => `Semestre ${n}`,
+    summary: (n: number, done: number, total: number) => `S${n} : ${done} AC acquis sur ${total}`,
+    levels: { NA: 'Non acquis', EC: 'En cours', A: 'Acquis' },
+    dossier: 'Dossier complet : analyse réflexive et objectifs',
   },
   background: {
     title: 'Parcours',

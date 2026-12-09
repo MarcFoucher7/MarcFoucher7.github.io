@@ -3,9 +3,17 @@ import { lockScroll, scrollToTarget } from '../../animation/lenis';
 import { links } from '../../content/profile';
 import { useT } from '../../i18n';
 import { useApp } from '../../store/app';
+import { SCHOOL } from '../../variant';
 import { LangToggle, ThemeToggle } from './Toggles';
 
-const ITEMS = ['kit', 'stage', 'projects', 'background', 'contact'] as const;
+const ITEMS = [
+  'kit',
+  ...(SCHOOL ? (['but'] as const) : []),
+  'stage',
+  'projects',
+  'background',
+  'contact',
+] as const;
 
 /** Menu plein écran : grands liens, réglages et contacts. */
 export function Menu() {

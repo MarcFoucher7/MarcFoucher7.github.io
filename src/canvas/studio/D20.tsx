@@ -11,9 +11,10 @@ import {
 } from 'three';
 import { useApp } from '../../store/app';
 import { d20Texture, d20Uv } from '../kit/textures';
+import { D20_SPOT, TABLE } from './table';
 
 const SIZE = 0.085;
-const TABLE_TOP = 0.615;
+const TABLE_TOP = TABLE.top;
 const UP = new Vector3(0, 1, 0);
 const FONT = 'Big Shoulders Display Variable';
 
@@ -137,7 +138,7 @@ export function D20() {
   });
 
   return (
-    <group ref={ref} position={[-1.35, TABLE_TOP + SIZE * 0.8, 0.55]}>
+    <group ref={ref} position={[D20_SPOT[0], TABLE_TOP + SIZE * 0.8, D20_SPOT[1]]}>
       <mesh geometry={geo} material={mat} castShadow />
     </group>
   );

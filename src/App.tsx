@@ -13,6 +13,8 @@ import { Cursor } from './dom/ui/Cursor';
 import { Hero } from './dom/sections/Hero';
 import { Manifesto } from './dom/sections/Manifesto';
 import { KitSection } from './dom/sections/KitSection';
+import { ButSection } from './dom/sections/ButSection';
+import { SCHOOL } from './variant';
 import { CaseStudy } from './dom/sections/CaseStudy';
 import { Projects } from './dom/sections/Projects';
 import { Background } from './dom/sections/Background';
@@ -31,7 +33,7 @@ export function App() {
   useAudioSync();
 
   useEffect(() => {
-    document.title = t.meta.title;
+    document.title = SCHOOL ? t.but.metaTitle : t.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
   }, [lang, t]);
 
@@ -49,6 +51,7 @@ export function App() {
         <Hero />
         <Manifesto />
         <KitSection />
+        {SCHOOL ? <ButSection /> : null}
         <CaseStudy />
         <Projects />
         <Background />

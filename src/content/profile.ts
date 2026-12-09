@@ -8,6 +8,7 @@ export const links = {
   cvEn: '/docs/cv-marc-foucher-en.pdf',
   letter: '/docs/lettre-recommandation-all4tec.pdf',
   report: '/docs/rapport-stage-ebios-rm.pdf',
+  dossier: '/dossier/',
 } as const;
 
 export interface Project {

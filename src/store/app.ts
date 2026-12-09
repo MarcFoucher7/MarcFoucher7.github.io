@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { SCHOOL } from '../variant';
 import { readStorage, writeStorage } from './storage';
 
 export type Lang = 'fr' | 'en';
@@ -7,6 +8,7 @@ export type SectionId =
   | 'hero'
   | 'intro'
   | 'kit'
+  | 'but'
   | 'stage'
   | 'projects'
   | 'background'
@@ -16,10 +18,12 @@ export type Quality = 'high' | 'low';
 /** pending : scène en chargement ; live : WebGL actif ; static : pas de WebGL. */
 export type SceneMode = 'pending' | 'live' | 'static';
 
+/** Sections présentes dans la page (la rubrique BUT n'existe que sur /veillard/). */
 export const SECTION_IDS: readonly SectionId[] = [
   'hero',
   'intro',
   'kit',
+  ...(SCHOOL ? (['but'] as const) : []),
   'stage',
   'projects',
   'background',
@@ -37,6 +41,8 @@ interface AppState {
   section: SectionId;
   /** Étape active de l'étude de cas épinglée (0 → STAGE_STEPS - 1). */
   stageStep: number;
+  /** Compétence BUT affichée (variante école). */
+  butIndex: number;
   /** Le preloader est terminé : l'intro peut jouer. */
   loaded: boolean;
   scene: SceneMode;
@@ -50,6 +56,7 @@ interface AppState {
   toggleTheme: () => void;
   setSection: (section: SectionId) => void;
   setStageStep: (step: number) => void;
+  setButIndex: (index: number) => void;
   setLoaded: () => void;
   setScene: (scene: SceneMode) => void;
   setQuality: (quality: Quality) => void;
@@ -67,6 +74,7 @@ export const useApp = create<AppState>()((set, get) => ({
   theme: initialTheme,
   section: 'hero',
   stageStep: 0,
+  butIndex: 0,
   loaded: false,
   scene: 'pending',
   quality: 'high',
@@ -89,6 +97,9 @@ export const useApp = create<AppState>()((set, get) => ({
   },
   setStageStep: (stageStep) => {
     if (get().stageStep !== stageStep) set({ stageStep });
+  },
+  setButIndex: (butIndex) => {
+    if (get().butIndex !== butIndex) set({ butIndex });
   },
   setLoaded: () => set({ loaded: true }),
   setScene: (scene) => set({ scene }),

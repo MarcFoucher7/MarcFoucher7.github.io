@@ -32,6 +32,11 @@ const SHOTS: Record<SectionId, { desktop: Shot; mobile: Shot }> = {
     desktop: { pos: [2.52, 2.1, 4.15], target: [-0.08, 0.95, 0], fov: 39, shift: -0.15 },
     mobile: { pos: [2.0, 2.4, 5.6], target: [0, 1.2, 0], fov: 50, shift: 0 },
   },
+  // Variante /veillard/ : le mortier sur le guéridon, à droite du texte.
+  but: {
+    desktop: { pos: [-0.62, 1.12, 1.62], target: [-1.36, 0.66, 0.56], fov: 29, shift: -0.2 },
+    mobile: { pos: [-0.9, 1.2, 1.95], target: [-1.38, 0.66, 0.6], fov: 40, shift: 0 },
+  },
   stage: {
     desktop: { pos: [-0.62, 1.02, 1.45], target: [-1.35, 0.66, 0.52], fov: 28, shift: -0.16 },
     mobile: { pos: [-0.8, 1.15, 1.9], target: [-1.35, 0.66, 0.52], fov: 40, shift: 0 },
