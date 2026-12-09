@@ -43,6 +43,8 @@ interface AppState {
   stageStep: number;
   /** Compétence BUT affichée (variante école). */
   butIndex: number;
+  /** Incrémenté par un clic sur le mortier : la rubrique fait défiler vers butIndex. */
+  butRequest: number;
   /** Le preloader est terminé : l'intro peut jouer. */
   loaded: boolean;
   scene: SceneMode;
@@ -57,6 +59,7 @@ interface AppState {
   setSection: (section: SectionId) => void;
   setStageStep: (step: number) => void;
   setButIndex: (index: number) => void;
+  requestNextBut: (count: number) => void;
   setLoaded: () => void;
   setScene: (scene: SceneMode) => void;
   setQuality: (quality: Quality) => void;
@@ -75,6 +78,7 @@ export const useApp = create<AppState>()((set, get) => ({
   section: 'hero',
   stageStep: 0,
   butIndex: 0,
+  butRequest: 0,
   loaded: false,
   scene: 'pending',
   quality: 'high',
@@ -101,6 +105,8 @@ export const useApp = create<AppState>()((set, get) => ({
   setButIndex: (butIndex) => {
     if (get().butIndex !== butIndex) set({ butIndex });
   },
+  requestNextBut: (count) =>
+    set((s) => ({ butIndex: (s.butIndex + 1) % count, butRequest: s.butRequest + 1 })),
   setLoaded: () => set({ loaded: true }),
   setScene: (scene) => set({ scene }),
   setQuality: (quality) => set({ quality }),

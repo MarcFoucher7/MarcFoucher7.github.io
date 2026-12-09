@@ -18,18 +18,41 @@ export interface CriticalLearning {
   s4: AcSemester;
 }
 
+/** Trace (preuve) jointe à une compétence : document, capture ou lien. */
+export interface ButTrace {
+  title: Localized;
+  /** Type affiché : « PDF, 21 p. », « Code source sur GitHub »… */
+  kind: Localized;
+  href: string;
+}
+
 /** Compétence du référentiel, avec ses AC. */
 export interface ButCompetence {
   name: Localized;
   domain: Localized;
   intro: Localized;
   acs: CriticalLearning[];
+  /** SAÉ, ressource ou stage qui porte la compétence (affiché si renseigné). */
+  mainTrace?: Localized;
+  /** Texte réflexif, un paragraphe par entrée (remplace la liste des preuves si renseigné). */
+  justification?: Localized[];
+  /** Traces jointes (affichées si renseignées). */
+  traces?: ButTrace[];
 }
+
+/** Année présentée (un onglet par année ; seul le BUT 2 est renseigné pour l'instant). */
+export const butYear = {
+  label: { fr: 'BUT 2', en: 'BUT 2' },
+  period: '2025-2026',
+  semesters: ['S3', 'S4'],
+} as const;
 
 /**
  * Compétences du BUT Informatique et auto-évaluation des AC aux semestres 3 et 4.
  * Source : la page Dossier S3 (dossier/index.html), reprise telle quelle. À tenir synchronisé.
  * Affiché seulement sur /veillard/ (version destinée à l'équipe pédagogique).
+ * TODO(Marc) : renseigner pour chaque compétence `mainTrace`, `justification` et `traces`,
+ * puis ajouter le BUT 1 et le BUT 3 (S5) pour avoir un onglet par année.
  */
 export const butCompetences: ButCompetence[] = [
   {

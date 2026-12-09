@@ -228,8 +228,7 @@ export function Mortarboard() {
   const onClick = (e: ThreeEvent<MouseEvent>): void => {
     if (blocked(e)) return;
     e.stopPropagation();
-    const { butIndex, setButIndex } = useApp.getState();
-    setButIndex((butIndex + 1) % butCompetences.length);
+    useApp.getState().requestNextBut(butCompetences.length);
   };
 
   return (
