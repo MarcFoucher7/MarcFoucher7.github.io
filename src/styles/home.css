@@ -1821,6 +1821,10 @@ html:has(.kit__pin[data-focus='true']) .scrim {
   color: var(--fg-muted);
 }
 
+.but-comp__text {
+  max-width: 46rem;
+}
+
 .but-comp__text p + p {
   margin-top: var(--space-3);
 }
