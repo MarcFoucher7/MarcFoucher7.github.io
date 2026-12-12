@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Color, MathUtils, type Group, type MeshStandardMaterial } from 'three';
 import { PIECE_IDS, type PieceId } from '../../kit/ids';
 import { kitState } from '../state';
+import { loadCymbalModels, type CymbalModel } from './cymbalModels';
 import { cymbalGeometry, feltGeometry } from './geometry';
 import type { KitMaterials } from './materials';
 
@@ -36,8 +37,30 @@ function animateGlow(m: MeshStandardMaterial, id: PieceId, delta: number): void 
   }
 }
 
-/** Cymbale (crash, ride) : la pièce entière oscille via le wrapper <Piece>. */
+/** Modèle Sculta de la cymbale s'il est chargé, sinon null (version procédurale). */
+function useCymbalModel(id: PieceId): CymbalModel | null {
+  const [model, setModel] = useState<CymbalModel | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadCymbalModels().then(
+      (models) => {
+        if (alive) setModel(models.get(id) ?? null);
+      },
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+  return model;
+}
+
+/**
+ * Cymbale (crash, ride) : la pièce entière oscille via le wrapper <Piece>. Coquille avec
+ * épaisseur, trou et quincaillerie modélisés avec Sculta ; profil procédural en attendant.
+ */
 export function Cymbal({ id, radius, bell, bow, mats }: CymbalProps) {
+  const model = useCymbalModel(id);
   const geo = useMemo(() => cymbalGeometry(radius, bell, bow), [radius, bell, bow]);
   const felt = useMemo(() => feltGeometry(), []);
   const m = useCymbalMaterial(mats);
@@ -49,6 +72,15 @@ export function Cymbal({ id, radius, bell, bow, mats }: CymbalProps) {
     [geo, felt],
   );
   useFrame((_, delta) => animateGlow(m, id, delta));
+  if (model) {
+    return (
+      <group>
+        <mesh geometry={model.shell} material={m} castShadow receiveShadow />
+        <mesh geometry={model.metal} material={mats.chrome} castShadow />
+        <mesh geometry={model.felt} material={mats.felt} />
+      </group>
+    );
+  }
   return (
     <group>
       <mesh geometry={geo} material={m} castShadow receiveShadow />

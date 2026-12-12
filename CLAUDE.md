@@ -102,6 +102,7 @@ public/
 - Le DOM porte le contenu (SEO, accessibilité) ; la 3D réagit au store (section) et à `kitState` (éclatement, frappes).
 - Contenu typé dans `src/content/`, jamais en dur dans le JSX.
 - Aucun fichier 3D ni audio : tout est procédural (géométries, textures canvas, environnement PMREM, sons). Si un `.glb` est ajouté un jour, l'optimiser avant de le commiter (voir plus bas).
+- Exception à l'essai : crash et ride modélisées avec Sculta (`tools/models/cymbals.py` génère `cymbals.sculta`, exporté puis optimisé en meshopt dans `public/models/cymbals.glb`, 70 ko). Chargées par `kit/cymbalModels.ts` ; la version procédurale reste affichée tant que le fichier n'est pas chargé ou s'il échoue. Régénérer : `python3 tools/models/cymbals.py > tools/models/cymbals.sculta && npx -y sculta-3d@0.4.6 eval --strict --scene --out /tmp/c.glb tools/models/cymbals.sculta && npx @gltf-transform/cli optimize /tmp/c.glb public/models/cymbals.glb --compress meshopt`.
 
 ## Règles R3F / Three.js
 
